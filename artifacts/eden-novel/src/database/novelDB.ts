@@ -20,7 +20,7 @@ export async function createNovel(data: Omit<Novel, 'id' | 'created_at' | 'last_
     created_at: now,
     is_active: true,
   });
-  const reborKeywords = /\b(reborn|rebirth|past life|previous life|died|reincarn|transmigrat|regression|second chance|another world|isekai|woke up (?:in|as)|returned to)\b/i;
+  const reborKeywords = /\b(reborn|rebirth|past life|previous life|died|reincarn|transmigrat|regression|second chance|second life|another world|isekai|woke up (?:in|as)|returned to|transported to)\b/i;
   const mcIsReborn = data.genre === 'isekai' || reborKeywords.test((data as { story_seed?: string }).story_seed || '');
 
   const defaultWorldState = {

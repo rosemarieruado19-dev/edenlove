@@ -56,7 +56,7 @@ export async function incrementScene(novelId: number): Promise<void> {
   await saveWorldState(novelId, ws);
 }
 
-export async function incrementSceneCountAtLocation(novelId: number, currentLocation: string): Promise<void> {
+export async function incrementSceneCountAtLocation(novelId: number, currentLocation: string): Promise<number> {
   const ws = await loadWorldState(novelId);
   if (!ws.sceneCountAtLocation) ws.sceneCountAtLocation = 0;
   if (ws.current_location && ws.current_location !== currentLocation) {
@@ -66,6 +66,7 @@ export async function incrementSceneCountAtLocation(novelId: number, currentLoca
     ws.sceneCountAtLocation += 1;
   }
   await saveWorldState(novelId, ws);
+  return ws.sceneCountAtLocation;
 }
 
 export async function addWorldEvent(novelId: number, event: string): Promise<void> {
