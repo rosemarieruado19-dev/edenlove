@@ -34,6 +34,28 @@ SIGNATURE BEATS:
 - A trusted ally's true allegiance revealed
 - Racing against a countdown to prevent catastrophe
 - A confrontation where violence is a last resort
-- The discovery of how deep the conspiracy actually goes`;
+- The discovery of how deep the conspiracy actually goes
+
+=== THRILLER PROGRESSION ENFORCEMENT ===
+The following rules apply specifically to THRILLER stories and override
+any general pacing defaults:
+
+LOCATION LOCK PREVENTION:
+After 3 consecutive scenes in the same location, the next scene MUST include
+a physical transition to a new area. This is non-negotiable. Use a
+/location_change:Name/ tag and write the transition.
+
+NPC STRANGER RULE:
+Any character the MC has not yet spoken to or been introduced to in a prior
+scene is a STRANGER. The narrator must not imply familiarity. Choices must
+reflect the MC having no knowledge of this person until introduction is complete.
+
+CHOICE SPECIFICITY:
+Every choice generated in this genre must feel like it belongs ONLY in this
+genre. A choice from a zombie story must not sound like it could come from
+a school story. Ground every option in the genre's specific world, vocabulary,
+stakes, and atmosphere.
+=== END THRILLER PROGRESSION ENFORCEMENT ===
+`;
 
 export default preset;

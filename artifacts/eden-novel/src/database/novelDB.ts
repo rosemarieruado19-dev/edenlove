@@ -20,6 +20,9 @@ export async function createNovel(data: Omit<Novel, 'id' | 'created_at' | 'last_
     created_at: now,
     is_active: true,
   });
+  const reborKeywords = /\b(reborn|rebirth|past life|previous life|died|reincarn|transmigrat|regression|second chance|another world|isekai|woke up (?:in|as)|returned to)\b/i;
+  const mcIsReborn = data.genre === 'isekai' || reborKeywords.test((data as { story_seed?: string }).story_seed || '');
+
   const defaultWorldState = {
     genre: data.genre,
     active_novel_id: id,
@@ -29,7 +32,7 @@ export async function createNovel(data: Omit<Novel, 'id' | 'created_at' | 'last_
     scene_count_since_chapter: 0,
     current_location: (data as { starting_location?: string }).starting_location || 'Starting Location',
     current_arc: 'Prologue',
-    time_of_day: 'Day',
+    time_of_day: 'morning',
     day_number: 1,
     weather: 'Clear',
     allowed_fields: [],
@@ -49,6 +52,9 @@ export async function createNovel(data: Omit<Novel, 'id' | 'created_at' | 'last_
       stats: {},
     },
     active_character_uids: [],
+    sceneCountAtLocation: 0,
+    tensionLevel: 'low',
+    mcIsReborn,
   };
   await db.world_state.add({
     novel_id: id as number,

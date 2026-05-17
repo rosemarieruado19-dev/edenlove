@@ -35,17 +35,18 @@ class PresetManager {
 
     const basePresets = [
       'base_narrator',
-      `${genre}_genre`,
       'messenger_bubble_ui',
-      'character_metadata_expansion',
+      'scene_awareness_engine',
       'world_state_persistence',
+      'character_introduction_protocol',
+      'character_metadata_expansion',
       'leveling_system',
       'mc_traits_system',
+      `${genre}_genre`,
       'story_seed_integration',
       'story_opening_rules',
       'starting_location',
       'chapter_system',
-      'character_introduction_protocol',
     ];
 
     if (isGrok) {

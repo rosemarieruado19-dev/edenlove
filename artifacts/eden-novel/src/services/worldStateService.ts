@@ -29,6 +29,9 @@ export interface WorldStateData {
     stats: Record<string, number>;
   };
   active_character_uids: string[];
+  sceneCountAtLocation: number;
+  tensionLevel: string;
+  mcIsReborn: boolean;
 }
 
 export async function loadWorldState(novelId: number): Promise<WorldStateData> {
@@ -50,6 +53,18 @@ export async function incrementScene(novelId: number): Promise<void> {
   const ws = await loadWorldState(novelId);
   ws.current_scene += 1;
   ws.scene_count_since_chapter += 1;
+  await saveWorldState(novelId, ws);
+}
+
+export async function incrementSceneCountAtLocation(novelId: number, currentLocation: string): Promise<void> {
+  const ws = await loadWorldState(novelId);
+  if (!ws.sceneCountAtLocation) ws.sceneCountAtLocation = 0;
+  if (ws.current_location && ws.current_location !== currentLocation) {
+    ws.sceneCountAtLocation = 1;
+    ws.current_location = currentLocation;
+  } else {
+    ws.sceneCountAtLocation += 1;
+  }
   await saveWorldState(novelId, ws);
 }
 

@@ -1,6 +1,6 @@
 import { modelService } from './modelService';
 import { presetManager } from './presetManager';
-import { loadWorldState, buildContextSummary, incrementScene, addWorldEvent, updateWorldStateFields } from './worldStateService';
+import { loadWorldState, buildContextSummary, incrementScene, incrementSceneCountAtLocation, addWorldEvent, updateWorldStateFields } from './worldStateService';
 import { buildMemoryContext, recordMemory } from './memoryService';
 import { buildFullGrokContext } from './grokContextBuilder';
 import { parseNarrativeTags, parseBubbles, extractSpeakerNames } from '../parsers/tagParser';
@@ -237,6 +237,22 @@ export async function generateNextScene(
     ? `\nCHARACTER INTRO NEEDED: ${unintroPcs.map(c => c.display_name).join(' and ')} hasn't introduced themselves yet. Have them state their name and show personality through dialogue.`
     : '';
 
+  const mcKnowledgeState = (genre === 'isekai' || ws.mcIsReborn)
+    ? 'stranger-to-world'
+    : 'familiar-world';
+
+  const sceneAwarenessContext = [
+    `=== SCENE AWARENESS CONTEXT ===`,
+    `Current location: ${ws.current_location || 'unknown'}`,
+    `Current time: ${ws.time_of_day || 'unknown'}`,
+    `Scene count at this location: ${ws.sceneCountAtLocation || 0}`,
+    `Characters physically present: ${characters.filter(c => c.status === 'alive' && c.role !== 'protagonist').slice(0, 6).map(c => c.display_name).join(', ') || 'none'}`,
+    `MC knowledge state: ${mcKnowledgeState}`,
+    `Unintroduced characters present: ${unintroPcs.map(c => c.display_name).join(', ') || 'none'}`,
+    `Active tension level: ${ws.tensionLevel || 'low'}`,
+    `=== END SCENE AWARENESS CONTEXT ===`,
+  ].join('\n');
+
   const locationBlock = startingLocation
     ? `\nSTORY STARTING LOCATION: "${startingLocation}"\nHonor it unless a location_change tag fired.`
     : '';
@@ -257,6 +273,8 @@ export async function generateNextScene(
     `PLAYER CHARACTER (MC): ${mcName} — NEVER write [${mcName}]: dialogue. Player controls them.`,
     ``,
     contextBlock + introNudge,
+    ``,
+    sceneAwarenessContext,
     ``,
     `PLAYER ACTION: "${userAction}"`,
     ``,
@@ -304,6 +322,7 @@ export async function generateNextScene(
   callbacks.onTagsParsed(parsed);
 
   await incrementScene(novelId);
+  await incrementSceneCountAtLocation(novelId, parsed.locationChange || ws.current_location);
   await recordMemory(novelId, timelineId, parsed.cleanText.slice(0, 300), 5, [genre, ws.current_arc]);
 
   if (parsed.locationChange) {

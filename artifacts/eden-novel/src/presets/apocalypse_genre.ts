@@ -34,6 +34,28 @@ SIGNATURE BEATS:
 - A wanderer who carries news of the outside world
 - A faction offering safety with unacceptable strings
 - A child asking a question that has no good answer
-- Finding something from the old world that shouldn't still exist`;
+- Finding something from the old world that shouldn't still exist
+
+=== APOCALYPSE PROGRESSION ENFORCEMENT ===
+The following rules apply specifically to APOCALYPSE stories and override
+any general pacing defaults:
+
+LOCATION LOCK PREVENTION:
+After 3 consecutive scenes in the same location, the next scene MUST include
+a physical transition to a new area. This is non-negotiable. Use a
+/location_change:Name/ tag and write the transition.
+
+NPC STRANGER RULE:
+Any character the MC has not yet spoken to or been introduced to in a prior
+scene is a STRANGER. The narrator must not imply familiarity. Choices must
+reflect the MC having no knowledge of this person until introduction is complete.
+
+CHOICE SPECIFICITY:
+Every choice generated in this genre must feel like it belongs ONLY in this
+genre. A choice from a zombie story must not sound like it could come from
+a school story. Ground every option in the genre's specific world, vocabulary,
+stakes, and atmosphere.
+=== END APOCALYPSE PROGRESSION ENFORCEMENT ===
+`;
 
 export default preset;
